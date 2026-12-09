@@ -32,7 +32,7 @@ to **Jellyfin**, **Emby**, **Plex** and any app that takes an M3U playlist and a
 - **A full guide** with descriptions, episode numbers, ratings and artwork. It reads two sets of listings, so a channel's schedule carries on when one stops updating.
 - **Your home market's ABC, CBS, NBC and FOX**, live and in the guide, and Canada's and Australia's main networks too. See [Local stations](#local-stations).
 - **Your lineup, your way**: pick your countries, add, remove and reorder channels, put them in groups of your own and number them from where you like. See [Your lineup](#your-lineup).
-- **Bring your own**: add your own M3U playlists and your own XMLTV guide.
+- **Bring your own**: add your own M3U playlists and your own XMLTV guide, and play a channel of yours in place of one of ours.
 
 **Live sports**
 
@@ -45,7 +45,7 @@ to **Jellyfin**, **Emby**, **Plex** and any app that takes an M3U playlist and a
 **Watching**
 
 - **A built-in player** with a timeline you can skip through, a **LIVE** button, closed captions, picture-in-picture and fullscreen.
-- **Multiview**: up to four channels or games at once.
+- **Multiview**: up to four channels or games at once, sized to your screen, as a grid or one large picture beside the rest, and full screen for a TV.
 - **Streams that keep going**: a buffer rides out hiccups, a failing source is swapped for a working one without stopping the stream, and your apps show a card instead of freezing while a channel connects or comes back.
 - **Works with your apps**: Jellyfin, Emby and Plex set themselves up, your server answers as an HDHomeRun tuner, and any app that takes an M3U playlist and an XMLTV guide works.
 
@@ -268,6 +268,8 @@ Each person opens on a dashboard of their own, with their games, channels and st
 
 Under **Settings → Security**, admins can turn on **two-step sign-in** with an authenticator app, choose how long a sign-in lasts, and sign everyone out.
 
+**Skip sign-in at home**, also under **Settings → Security**, opens the dashboard on your home network without a sign-in, as **household**, a viewer it adds when you turn it on (choose what they watch in People), or as another person you pick. Anyone coming in through a tunnel or reverse proxy, such as Cloudflare Tunnel, still signs in, and **Admins sign in at home too** keeps Settings behind a sign-in at home as well. Your apps keep using their keys. On Docker Desktop for Mac or Windows, also turn on **Go by the address in the browser**, unless your router forwards a port to your server.
+
 Each media server you've connected gets a key of its own and its own stream limit, and shows as itself in Watching now. The HDHomeRun tuner then answers only those media servers, so [connect](#connecting-your-media-server) a Plex you set up by hand.
 
 **Locked out?** Set `RESET_AUTH=true` and restart: every account is deleted and your server opens again. Remove it afterwards.
@@ -283,7 +285,7 @@ docker pull rebeliptv/iptv:latest
 docker compose up -d
 ```
 
-Your data lives in the `iptv-data` volume, so nothing is lost. On an image pinned to a version, such as `:1.5.5`, change the tag in your compose file and run `docker compose up -d`.
+Your data lives in the `iptv-data` volume, so nothing is lost. On an image pinned to a version, such as `:1.5.6`, change the tag in your compose file and run `docker compose up -d`.
 
 > [!WARNING]
 > `docker restart` is **not** an update. It starts the same container on the same old image. `docker compose up -d` is what swaps in the new one.
@@ -377,7 +379,7 @@ labels:
 | **Players** | Your playlist and guide addresses, media servers, setup steps for your app, and the HDHomeRun tuner |
 | **People** | With accounts: the people you share your server with, who's watching now, and 30 days of watching |
 | **Streaming** | Extra buffer, the stream stats panel, and simultaneous streams |
-| **Security** | Open or accounts, the API key, and with accounts two-step sign-in and how long a sign-in lasts |
+| **Security** | Open or accounts, the API key, and with accounts skipping the sign-in at home, two-step sign-in and how long a sign-in lasts |
 | **System** | Your version and updates, the dashboard's language, backup and restore, restart, and purge and rescrape |
 
 The search box at the top of Settings finds any setting.
@@ -420,6 +422,7 @@ Local stations are named by call sign, market and network, such as **KABC Los An
 Add your own playlists under **Settings → Sources**: by URL, as an uploaded file, or as a file in your data folder (see [Your data and backups](#your-data-and-backups)). Their channels join your playlist and guide, numbered from 10000.
 
 - **Choose channels** keeps just the channels you want, one at a time or a whole group at once. A group you turn off keeps the channels your provider adds to it later off too.
+- **Play yours in place of ours**: in **Choose channels**, a channel's **⇄** button picks one of our channels for it to replace. Ours keeps its number, name, logo and guide and plays yours, in your playlist, your tuner and the dashboard. While yours isn't playing, it waits for it rather than switch back to ours. **Stop replacing** brings ours back.
 - **Each source has a guide**: the one its playlist links, an **EPG URL**, an uploaded XMLTV file (plain or gzipped), or a file from your data folder. Listings are matched by `tvg-id`, or by name when the ids don't line up.
 - Edit a source's URL or replace its file without losing its channel numbers. Turn on **Validate** to have each stream checked and the offline ones marked.
 - A source can't point back at your own server.
@@ -442,7 +445,7 @@ If your channels still freeze for a second or two, add seconds with **Extra buff
 
 ### Your data and backups
 
-Everything your server keeps lives in the `/app/data` volume, which survives restarts and updates. Keep the whole folder together when you back it up or move your server, so your instance ID stays the same.
+Everything your server keeps lives in the `/app/data` volume, which survives restarts and updates. Keep the whole folder together when you back it up or move your server, so your instance ID stays the same, and give each server a data folder of its own: a second server started on a folder another one uses waits for that one to stop.
 
 - **Your own files**: put a playlist in its `custom-m3u` folder, or an XMLTV guide in its `custom-epg` folder, then choose **From your data folder** when you add a source. A file there is read again on every refresh. While `/app/data` is a Docker volume, as in the Quick start, nothing outside the container can write into it: mount a folder from your server at `/app/data/custom-m3u` or `/app/data/custom-epg` instead. The dashboard shows the line to add.
 - **Backup**: **Settings → System → Backup** saves your lineup, settings, sports picks, custom playlists and own guide in one file. **Restore from a backup** shows what the file would change, part by part, so you can put everything back after a reinstall or copy just your lineup to a second server. A backup holds no sign-ins or keys, so connect your media servers again afterwards. The setup wizard's first page can restore one too.
@@ -450,7 +453,7 @@ Everything your server keeps lives in the `/app/data` volume, which survives res
 
 ### Watching on a TV
 
-The dashboard's player has no Cast button: browsers only offer casting on `https` pages, and your dashboard is plain `http://` on your network. Cast the tab yourself instead (Chrome's **⋮ → Cast**, or AirPlay mirroring on a Mac), or better, watch in Jellyfin, Plex or Emby, which cast from their own apps.
+The dashboard's player has no Cast button: browsers only offer casting on `https` pages, and your dashboard is plain `http://` on your network. Cast the tab yourself instead (Chrome's **⋮ → Cast**, or AirPlay mirroring on a Mac), or better, watch in Jellyfin, Plex or Emby, which cast from their own apps. To watch several at once, cast Multiview in full screen (**F**).
 
 ## Troubleshooting
 
