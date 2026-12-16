@@ -199,6 +199,8 @@ Emby's Live TV needs **Emby Premiere**. Under **Live TV → Add tuner**, choose 
 
 A channel past the limit shows a **stream limit reached** card, then starts by itself as soon as another channel stops. Keep it within what your sources allow: set too high, a channel can fail with nothing to explain why; too low, and you meet the card sooner than you need to.
 
+When every connection for a channel is in use, it shows **This channel is busy** instead. That isn't your limit, so stopping a stream won't help: it comes on by itself as soon as it can play.
+
 ## Live sports
 
 Games, fight cards and races share the **Sports** page in start order, and join your playlist and guide. These leagues have live games:
@@ -285,7 +287,7 @@ docker pull rebeliptv/iptv:latest
 docker compose up -d
 ```
 
-Your data lives in the `iptv-data` volume, so nothing is lost. On an image pinned to a version, such as `:1.5.6`, change the tag in your compose file and run `docker compose up -d`.
+Your data lives in the `iptv-data` volume, so nothing is lost. On an image pinned to a version, such as `:1.5.7`, change the tag in your compose file and run `docker compose up -d`.
 
 > [!WARNING]
 > `docker restart` is **not** an update. It starts the same container on the same old image. `docker compose up -d` is what swaps in the new one.
@@ -463,6 +465,7 @@ The dashboard's player has no Cast button: browsers only offer casting on `https
 - **Still on the old version after updating.** `docker restart` starts the same old image: run `docker compose up -d` after `docker pull`.
 - **Channels freeze for a second or two.** Add **Extra buffer** under **Settings → Streaming**.
 - **A "stream limit reached" card.** You're playing as many channels as your [simultaneous streams](#simultaneous-streams) allow. It starts by itself when another channel stops.
+- **A "This channel is busy" card.** Every connection for that channel is in use right now, so stopping your own streams won't help. It comes on by itself as soon as it can play, or pick another channel.
 - **Some sources are blocked where you live.** Switch to [hosted feeds](#hosted-feeds).
 - **Locked out of the dashboard.** Set `RESET_AUTH=true`, restart, then remove it. Every account is deleted.
 - **No shell in the container's console.** The image carries only the server. Read its log with `docker logs iptv`.
