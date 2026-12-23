@@ -259,12 +259,12 @@ On an open server, go to **Settings → Security**, click **Generate a key**, an
 
 ### Accounts
 
-With accounts on, **Settings → People** is where you share your server:
+With accounts on, **Settings → People** is where you share your server, with a page for each person:
 
 - **Invite** family and friends with a link or a QR code. It works once, for 7 days, and they pick their own password.
-- **Choose** each person's channels by group, how many streams they watch at once and when their access ends, or pause them. Past their limit, their app shows a **Stream limit** card.
+- **Choose** each person's channels by group, how many streams they watch at once and when their access ends, or pause them. Each change saves as you make it. Past their limit, their app shows a **Stream limit** card.
 - **See who's watching now**, and stop a stream: their app shows a card saying so rather than freezing.
-- **Look back** over the last 30 days of watching, and export it as a CSV.
+- **Look back** over the last 30 days: how much each person watched each day and the channels they watched most, or everyone's hours together, with a CSV to export.
 
 Each person opens on a dashboard of their own, with their games, channels and streams. Their own page, behind their name in the top bar, has their key and their playlist and guide addresses, with a QR code to scan. They don't see Settings.
 
@@ -287,7 +287,7 @@ docker pull rebeliptv/iptv:latest
 docker compose up -d
 ```
 
-Your data lives in the `iptv-data` volume, so nothing is lost. On an image pinned to a version, such as `:1.5.7`, change the tag in your compose file and run `docker compose up -d`.
+Your data lives in the `iptv-data` volume, so nothing is lost. On an image pinned to a version, such as `:1.5.8`, change the tag in your compose file and run `docker compose up -d`.
 
 > [!WARNING]
 > `docker restart` is **not** an update. It starts the same container on the same old image. `docker compose up -d` is what swaps in the new one.
@@ -379,7 +379,7 @@ labels:
 | **Sports** | Sports on or off, sports only, league channels, the order of your leagues, score timing and favourite teams |
 | **Sources** | Where your channels come from, your own playlists and your own guide |
 | **Players** | Your playlist and guide addresses, media servers, setup steps for your app, and the HDHomeRun tuner |
-| **People** | With accounts: the people you share your server with, who's watching now, and 30 days of watching |
+| **People** | With accounts: a page for each person you share your server with, who's watching now, and 30 days of watching |
 | **Streaming** | Extra buffer, the stream stats panel, and simultaneous streams |
 | **Security** | Open or accounts, the API key, and with accounts skipping the sign-in at home, two-step sign-in and how long a sign-in lasts |
 | **System** | Your version and updates, the dashboard's language, backup and restore, restart, and purge and rescrape |
