@@ -44,8 +44,8 @@ to **Jellyfin**, **Emby**, **Plex** and any app that takes an M3U playlist and a
 
 **Watching**
 
-- **A built-in player** with a timeline you can skip through, a **LIVE** button, closed captions, picture-in-picture and fullscreen.
-- **Multiview**: up to four channels or games at once, sized to your screen, as a grid or one large picture beside the rest, and full screen for a TV.
+- **A built-in player** with a timeline you can skip through, a **LIVE** button, closed captions, picture-in-picture and fullscreen. Leave its page and it plays on in a small picture while you browse.
+- **Multiview**: up to four channels or games at once, starting with the one you're watching, sized to your screen, as a grid or one large picture beside the rest, and full screen for a TV.
 - **Streams that keep going**: a buffer rides out hiccups, a failing source is swapped for a working one without stopping the stream, and your apps show a card instead of freezing while a channel connects or comes back.
 - **Works with your apps**: Jellyfin, Emby and Plex set themselves up, your server answers as an HDHomeRun tuner, and any app that takes an M3U playlist and an XMLTV guide works.
 
@@ -216,9 +216,11 @@ Other leagues will be added over time. To ask for one, [open a feature request](
 
 ### Games in your playlist and guide
 
-Each game gets a channel of its own, numbered from **5000** in kickoff order the first time its day is published, and keeps that number all day. It joins your playlist as soon as a stream is found, usually well before kickoff, and stays while its broadcast runs.
+Each game gets a channel of its own, numbered from **5000** in kickoff order the first time its day is published, and keeps that number all day. It joins your playlist as soon as a stream is found, usually well before kickoff, and plays until its postgame is over.
 
-In your guide, each game has a 30-minute pregame, the game and a 30-minute postgame, and a game that runs long stays listed until it ends. Before the pregame, the guide shows **Upcoming:** and the game.
+In your guide, each game has a 30-minute pregame, the game and a 30-minute postgame. A game that runs long stays on until it's final, then gets its 30 minutes. Before the pregame, the guide shows **Upcoming:** and the game.
+
+Once a game is final and its postgame is over, its channel says **Game over** and stops, and a team's channel moves on to that team's next game. A game's own broadcast can end sooner than that.
 
 <details>
 <summary>How long each game is listed</summary>
@@ -287,7 +289,7 @@ docker pull rebeliptv/iptv:latest
 docker compose up -d
 ```
 
-Your data lives in the `iptv-data` volume, so nothing is lost. On an image pinned to a version, such as `:1.5.8`, change the tag in your compose file and run `docker compose up -d`.
+Your data lives in the `iptv-data` volume, so nothing is lost. On an image pinned to a version, such as `:1.5.9`, change the tag in your compose file and run `docker compose up -d`.
 
 > [!WARNING]
 > `docker restart` is **not** an update. It starts the same container on the same old image. `docker compose up -d` is what swaps in the new one.
